@@ -1,16 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, Text, TextInput } from 'react-native';
 import PagedGrid from '../components/PagedGrid';
 import { api } from '../api/tmdb';
 import { Screen, useLayout } from '../layout';
-import { colors } from '../theme';
 
 export default function SearchScreen() {
   const [text, setText] = useState('');
   const [query, setQuery] = useState('');
   const { pad } = useLayout();
 
-  // Wait for a pause in typing before searching
   useEffect(() => {
     const t = setTimeout(() => setQuery(text.trim()), 400);
     return () => clearTimeout(t);
@@ -22,7 +20,7 @@ export default function SearchScreen() {
         value={text}
         onChangeText={setText}
         placeholder="Search movies by title"
-        placeholderTextColor={colors.muted}
+        placeholderTextColor="#8DA0AE"
         style={[styles.input, { margin: pad, marginBottom: 0 }]}
         returnKeyType="search"
         autoCorrect={false}
@@ -42,11 +40,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 12,
     borderRadius: 10,
-    backgroundColor: colors.surface,
+    backgroundColor: '#223240',
     borderWidth: 1,
-    borderColor: colors.line,
-    color: colors.text,
+    borderColor: '#2E4252',
+    color: '#EEF3F6',
     fontSize: 16,
   },
-  hint: { color: colors.muted, textAlign: 'center', marginTop: 40 },
+  hint: { 
+    color: '#8DA0AE', 
+    textAlign: 'center', 
+    marginTop: 40 
+  },
 });

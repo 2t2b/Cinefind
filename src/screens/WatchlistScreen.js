@@ -1,9 +1,7 @@
-import React from 'react';
 import { FlatList, StyleSheet, Text } from 'react-native';
 import MovieCard from '../components/MovieCard';
 import { useWatchlist } from '../context/WatchlistContext';
 import { Screen, useLayout } from '../layout';
-import { colors } from '../theme';
 
 export default function WatchlistScreen() {
   const { items } = useWatchlist();
@@ -30,5 +28,5 @@ export default function WatchlistScreen() {
 }
 
 const styles = StyleSheet.create({
-  empty: { color: colors.muted, textAlign: 'center', marginTop: 60, lineHeight: 22 },
+  empty: { color: '#8DA0AE', textAlign: 'center', marginTop: 60, lineHeight: 22 },
 });

@@ -1,33 +1,42 @@
-import React from 'react';
-import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text } from 'react-native';
-import { api } from '../api/tmdb';
-import { useAsync } from '../hooks';
-import { Screen, useLayout } from '../layout';
-import { paletteFor } from '../components/PosterArt';
-import { colors, display } from '../theme';
+import {
+  ActivityIndicator,
+  FlatList,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  useWindowDimensions,
+} from "react-native";
+import { api } from "../api/tmdb";
+import { useAsync } from "../hooks";
 
 export default function GenresScreen({ navigation }) {
   const { data, loading, error } = useAsync(api.genres, []);
-  const { genreCols, pad, gap } = useLayout();
+
+  // Replaces the missing useLayout() hook
+  const { width } = useWindowDimensions();
+  const genreCols = width >= 768 ? 3 : 2;
+  const pad = 16;
+  const gap = 12;
 
   if (loading)
     return (
-      <Screen>
-        <ActivityIndicator color={colors.accent} style={{ marginTop: 40 }} />
-      </Screen>
+      <View style={{ flex: 1 }}>
+        <ActivityIndicator color="#F28C28" style={{ marginTop: 40 }} />
+      </View>
     );
   if (error)
     return (
-      <Screen>
-        <Text style={styles.msg}>Couldn’t load genres.</Text>
-      </Screen>
+      <View style={{ flex: 1 }}>
+        <Text style={styles.cantLoad}>Couldn’t load genres.</Text>
+      </View>
     );
 
   return (
-    <Screen>
+    <View style={{ flex: 1 }}>
       <FlatList
         key={genreCols}
-        data={data.genres}
+        data={data?.genres || []}
         numColumns={genreCols}
         keyExtractor={(g) => String(g.id)}
         contentContainerStyle={{ padding: pad }}
@@ -36,31 +45,38 @@ export default function GenresScreen({ navigation }) {
           <Pressable
             style={({ pressed }) => [
               styles.tile,
-              { borderLeftColor: paletteFor(item.id)[1] },
+              {
+                borderLeftWidth: 4,
+                borderLeftColor: "#F28C28",
+              },
               pressed && { opacity: 0.7 },
             ]}
             onPress={() =>
-              navigation.navigate('MovieList', { title: item.name, kind: 'genre', genreId: item.id })
+              navigation.navigate("MovieList", {
+                title: item.name,
+                kind: "genre",
+                genreId: item.id,
+              })
             }
           >
             <Text style={styles.name}>{item.name}</Text>
           </Pressable>
         )}
       />
-    </Screen>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  msg: { color: colors.muted, textAlign: 'center', marginTop: 40 },
+  cantLoad: { color: "#8DA0AE", textAlign: "center", marginTop: 40 },
   tile: {
     flex: 1,
     height: 80,
-    justifyContent: 'center',
+    justifyContent: "center",
     paddingHorizontal: 18,
     borderRadius: 10,
-    backgroundColor: colors.surface,
+    backgroundColor: "#223240",
     borderLeftWidth: 4,
   },
-  name: { color: colors.text, fontSize: 18, fontFamily: display, fontWeight: '600' },
+  name: { color: "#EEF3F6", fontSize: 18, fontWeight: "600" },
 });

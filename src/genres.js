@@ -1,4 +1,4 @@
-// TMDB genre ids -> short names (the same ids the mock data uses).
+// TMDB genre ids -> short names, used for the small genre line under each poster.
 export const GENRE_NAMES = {
   28: 'Action', 12: 'Adventure', 16: 'Animation', 35: 'Comedy', 80: 'Crime',
   99: 'Documentary', 18: 'Drama', 10751: 'Family', 14: 'Fantasy', 36: 'History',

@@ -1,8 +1,7 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 import MovieCard from './MovieCard';
 import { useLayout } from '../layout';
-import { colors } from '../theme';
 
 // Infinite-scrolling poster grid. `fetchPage(page)` must return a list response.
 // Change `resetKey` to start over (new search term, new genre, ...).
@@ -65,7 +64,7 @@ export default function PagedGrid({ fetchPage, resetKey }) {
       renderItem={({ item }) => <MovieCard movie={item} width={gridCard} />}
       onEndReached={() => load(false)}
       onEndReachedThreshold={0.6}
-      ListFooterComponent={loading ? <ActivityIndicator color={colors.accent} style={{ margin: 16 }} /> : <View />}
+      ListFooterComponent={loading ? <ActivityIndicator color="#F28C28" style={{ margin: 16 }} /> : <View />}
       ListEmptyComponent={
         !loading ? (
           <Text style={styles.msg}>{error ? `Something went wrong: ${error}` : 'No movies found.'}</Text>
@@ -76,5 +75,5 @@ export default function PagedGrid({ fetchPage, resetKey }) {
 }
 
 const styles = StyleSheet.create({
-  msg: { color: colors.muted, textAlign: 'center', marginTop: 40 },
+  msg: { color: '#8DA0AE', textAlign: 'center', marginTop: 40 },
 });

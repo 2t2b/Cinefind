@@ -1,10 +1,16 @@
-import React, { useRef, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import MovieCard from './MovieCard';
-import { useAsync } from '../hooks';
-import { useLayout } from '../layout';
-import { colors, display } from '../theme';
+import { useRef, useState } from "react";
+import {
+  ActivityIndicator,
+  FlatList,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import MovieCard from "./MovieCard";
+import { useAsync } from "../hooks";
+import { useLayout } from "../layout";
 
 export function SectionHeader({ title, onSeeAll }) {
   const { pad, wide } = useLayout();
@@ -26,10 +32,18 @@ function Arrow({ side, top, onPress }) {
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={side === 'left' ? 'Scroll left' : 'Scroll right'}
-      style={[styles.arrow, { top }, side === 'left' ? { left: 8 } : { right: 8 }]}
+      accessibilityLabel={side === "left" ? "Scroll left" : "Scroll right"}
+      style={[
+        styles.arrow,
+        { top },
+        side === "left" ? { left: 8 } : { right: 8 },
+      ]}
     >
-      <Ionicons name={side === 'left' ? 'chevron-back' : 'chevron-forward'} size={22} color="#fff" />
+      <Ionicons
+        name={side === "left" ? "chevron-back" : "chevron-forward"}
+        size={22}
+        color="#fff"
+      />
     </Pressable>
   );
 }
@@ -44,9 +58,14 @@ export function Rail({ fetcher, deps = [] }) {
   const [visible, setVisible] = useState(0); // width of the visible part
   const [total, setTotal] = useState(0); // width of all posters together
 
-  const scrollBy = (amount) => list.current?.scrollToOffset({ offset: Math.max(0, x + amount), animated: true });
+  const scrollBy = (amount) =>
+    list.current?.scrollToOffset({
+      offset: Math.max(0, x + amount),
+      animated: true,
+    });
 
-  if (loading) return <ActivityIndicator color={colors.accent} style={styles.state} />;
+  if (loading)
+    return <ActivityIndicator color="#F28C28" style={styles.state} />;
   if (error)
     return (
       <Text style={[styles.state, styles.error, { paddingHorizontal: pad }]}>
@@ -61,10 +80,12 @@ export function Rail({ fetcher, deps = [] }) {
         ref={list}
         horizontal
         showsHorizontalScrollIndicator={false}
-        data={data.results}
+        data={data?.results || []}
         keyExtractor={(m) => String(m.id)}
         contentContainerStyle={{ paddingHorizontal: pad }}
-        ItemSeparatorComponent={() => <View style={{ width: wide ? 16 : 12 }} />}
+        ItemSeparatorComponent={() => (
+          <View style={{ width: wide ? 16 : 12 }} />
+        )}
         renderItem={({ item }) => <MovieCard movie={item} width={rowCard} />}
         onScroll={(e) => setX(e.nativeEvent.contentOffset.x)}
         scrollEventThrottle={16}
@@ -72,8 +93,20 @@ export function Rail({ fetcher, deps = [] }) {
         onContentSizeChange={(w) => setTotal(w)}
       />
       {/* Arrows only on wide screens; on phones you just swipe */}
-      {wide && x > 10 && <Arrow side="left" top={arrowTop} onPress={() => scrollBy(-visible * 0.8)} />}
-      {wide && x + visible < total - 10 && <Arrow side="right" top={arrowTop} onPress={() => scrollBy(visible * 0.8)} />}
+      {wide && x > 10 && (
+        <Arrow
+          side="left"
+          top={arrowTop}
+          onPress={() => scrollBy(-visible * 0.8)}
+        />
+      )}
+      {wide && x + visible < total - 10 && (
+        <Arrow
+          side="right"
+          top={arrowTop}
+          onPress={() => scrollBy(visible * 0.8)}
+        />
+      )}
     </View>
   );
 }
@@ -89,11 +122,39 @@ export default function MovieRow({ title, fetcher, deps = [], onSeeAll }) {
 }
 
 const styles = StyleSheet.create({
-  section: { marginBottom: 30 },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 12, marginTop: 8 },
-  heading: { color: colors.text, fontSize: 20, fontFamily: display, fontWeight: '700' },
-  link: { color: colors.teal, fontSize: 14, fontWeight: '600' },
-  state: { height: 120, textAlignVertical: 'center' },
-  error: { color: colors.muted },
-  arrow: { position: 'absolute', width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(0,0,0,0.7)', alignItems: 'center', justifyContent: 'center' },
+  section: {
+    marginBottom: 30,
+  },
+  header: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "baseline",
+    marginBottom: 12,
+    marginTop: 8,
+  },
+  heading: {
+    color: "#EEF3F6",
+    fontSize: 20,
+    fontWeight: "700",
+  },
+  link: {
+    color: "#1EA896",
+    fontSize: 14,
+    fontWeight: "600",
+  },
+  state: {
+    height: 120,
+    textAlignVertical: "center",
+  },
+  error: { color: "#8DA0AE" },
+
+  arrow: {
+    position: "absolute",
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: "rgba(0,0,0,0.7)",
+    alignItems: "center",
+    justifyContent: "center",
+  },
 });

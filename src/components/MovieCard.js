@@ -1,10 +1,7 @@
-import React from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { imageUrl } from '../api/tmdb';
 import { genreLine } from '../genres';
-import PosterArt from './PosterArt';
-import { colors } from '../theme';
 
 // Poster with an orange rating badge overlapping its bottom-right corner,
 // title and genres underneath.
@@ -28,7 +25,9 @@ export default function MovieCard({ movie, width = 120 }) {
         {uri ? (
           <Image source={{ uri }} style={[styles.poster, { width, height }]} />
         ) : (
-          <PosterArt movie={movie} width={width} height={height} />
+          <View style={[styles.poster, styles.noPoster, { width, height }]}>
+            <Text style={styles.noPosterText}>No poster</Text>
+          </View>
         )}
         {rating && (
           <View
@@ -54,17 +53,20 @@ export default function MovieCard({ movie, width = 120 }) {
 }
 
 const styles = StyleSheet.create({
-  poster: { borderRadius: 6, backgroundColor: colors.surface },
+  poster: { 
+    borderRadius: 6,
+    backgroundColor: '#223240' 
+  },
   badge: {
     position: 'absolute',
     right: 6,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.accent,
+    backgroundColor: '#F28C28',
     borderWidth: 2,
-    borderColor: colors.bg,
+    borderColor: '#18232D',
   },
   badgeText: { color: '#1A1208', fontWeight: '800' },
-  title: { color: colors.text, fontSize: 13, fontWeight: '600', marginTop: 8 },
-  meta: { color: colors.muted, fontSize: 12, marginTop: 2 },
+  title: { color: '#EEF3F6', fontSize: 13, fontWeight: '600', marginTop: 8 },
+  meta: { color: '#8DA0AE', fontSize: 12, marginTop: 2 },
 });

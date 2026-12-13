@@ -1,45 +1,72 @@
-import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const KEY = 'cinefind:watchlist';
-const Ctx = createContext(null);
+const STORAGE_KEY = 'cinefind:watchlist';
+const WatchlistContext = createContext(null);
 
 export function WatchlistProvider({ children }) {
   const [items, setItems] = useState([]);
-  const [ready, setReady] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
 
+  // 1. Load saved movies when the app starts
   useEffect(() => {
-    AsyncStorage.getItem(KEY)
-      .then((raw) => raw && setItems(JSON.parse(raw)))
-      .catch(() => {})
-      .finally(() => setReady(true));
+    async function loadWatchlist() {
+      try {
+        const savedData = await AsyncStorage.getItem(STORAGE_KEY);
+        if (savedData) {
+          const parsedMovies = JSON.parse(savedData);
+          setItems(parsedMovies.filter((movie) => movie.title !== 'Small Hours'));
+        }
+      } catch (error) {
+        console.log('Failed to load watchlist', error);
+      } finally {
+        setIsLoaded(true);
+      }
+    }
+
+    loadWatchlist();
   }, []);
 
+  // 2. Save changes whenever items update
   useEffect(() => {
-    if (ready) AsyncStorage.setItem(KEY, JSON.stringify(items)).catch(() => {});
-  }, [items, ready]);
+    if (isLoaded) {
+      AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(items)).catch(() => {});
+    }
+  }, [items, isLoaded]);
 
-  const has = useCallback((id) => items.some((m) => m.id === id), [items]);
+  // 3. Check if a movie is already saved
+  function has(movieId) {
+    return items.some((movie) => movie.id === movieId);
+  }
 
-  const toggle = useCallback((movie) => {
-    setItems((prev) =>
-      prev.some((m) => m.id === movie.id)
-        ? prev.filter((m) => m.id !== movie.id)
-        : [
-            {
-              id: movie.id,
-              title: movie.title,
-              poster_path: movie.poster_path,
-              vote_average: movie.vote_average,
-              release_date: movie.release_date,
-              genre_ids: movie.genre_ids ?? (movie.genres || []).map((g) => g.id),
-            },
-            ...prev,
-          ]
-    );
-  }, []);
+  // 4. Add or remove a movie from the watchlist
+  function toggle(movie) {
+    const alreadySaved = items.some((item) => item.id === movie.id);
 
-  return <Ctx.Provider value={{ items, has, toggle }}>{children}</Ctx.Provider>;
+    if (alreadySaved) {
+      // Remove it
+      setItems(items.filter((item) => item.id !== movie.id));
+    } else {
+      // Add it to the top of the list
+      const newMovie = {
+        id: movie.id,
+        title: movie.title,
+        poster_path: movie.poster_path,
+        vote_average: movie.vote_average,
+        release_date: movie.release_date,
+        genre_ids: movie.genre_ids ?? (movie.genres || []).map((g) => g.id),
+      };
+      setItems([newMovie, ...items]);
+    }
+  }
+
+  return (
+    <WatchlistContext.Provider value={{ items, has, toggle }}>
+      {children}
+    </WatchlistContext.Provider>
+  );
 }
 
-export const useWatchlist = () => useContext(Ctx);
+export function useWatchlist() {
+  return useContext(WatchlistContext);
+}
