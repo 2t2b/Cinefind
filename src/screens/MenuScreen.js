@@ -3,7 +3,6 @@ import { Ionicons } from "@expo/vector-icons";
 import { useWatchlist } from "../context/WatchlistContext";
 import { Screen } from "../layout";
 
-// A made-up user, shown as if already logged in. There is no real login.
 const user = { name: "Rey", email: "reymurro10@gmail.com" };
 const initials = user.name
   .split(" ")
@@ -12,7 +11,7 @@ const initials = user.name
   .slice(0, 2)
   .toUpperCase();
 
-// Round badge with the user's initials.
+// profile
 function Avatar({ size }) {
   return (
     <View
@@ -45,11 +44,11 @@ const MORE = [
   { name: "Search", label: "Search", icon: "search-outline" },
 ];
 
-// The side menu is a normal screen shown as a transparent modal that slides in from the left.
+// Transparent modal screen sliding in from the left
 export default function MenuScreen({ navigation }) {
   const { items } = useWatchlist();
 
-  // The screen under the menu is the "active" one.
+  // The screen under the menu is the active one.
   const { routes, index } = navigation.getState();
   const active = routes[index - 1]?.name;
 

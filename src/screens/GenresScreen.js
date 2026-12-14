@@ -13,7 +13,6 @@ import { useAsync } from "../hooks";
 export default function GenresScreen({ navigation }) {
   const { data, loading, error } = useAsync(api.genres, []);
 
-  // Replaces the missing useLayout() hook
   const { width } = useWindowDimensions();
   const genreCols = width >= 768 ? 3 : 2;
   const pad = 16;
