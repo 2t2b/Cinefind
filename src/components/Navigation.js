@@ -14,7 +14,7 @@ import MenuScreen, { ProfileScreen } from "../screens/MenuScreen";
 
 const Stack = createNativeStackNavigator();
 
-// Burger button (top left): opens the side menu
+// Burger button to opens the side menu
 function MenuButton() {
   const navigation = useNavigation();
   return (
@@ -27,7 +27,7 @@ function MenuButton() {
   );
 }
 
-// Search button (top right): opens the search screen
+// Search button to opens the search screen
 function SearchButton() {
   const navigation = useNavigation();
   return (
@@ -70,7 +70,7 @@ export default function Navigation() {
             contentStyle: { backgroundColor: "#18232D" },
           }}
         >
-          {/* Main screens: burger button on the left, search button on the right */}
+          {/* Main screens, burger button on the left, search button on the right */}
           <Stack.Screen
             name="Home"
             component={HomeScreen}
@@ -167,7 +167,7 @@ export default function Navigation() {
             options={({ route }) => ({ title: route.params.title })}
           />
 
-          {/* Side menu: slides in over the current screen */}
+          {/* Side menu, slides in over the current screen */}
           <Stack.Screen
             name="Menu"
             component={MenuScreen}

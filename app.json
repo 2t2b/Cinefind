@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "6e5eec60-dd93-47d4-8230-54fd9eb1ca95"
+      }
+    },
+    "android": {
+      "package": "com.student.cinefind"
+    }
+  }
+}

@@ -3,8 +3,7 @@ import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-nativ
 import MovieCard from './MovieCard';
 import { useLayout } from '../layout';
 
-// Infinite-scrolling poster grid. `fetchPage(page)` must return a list response.
-// Change `resetKey` to start over (new search term, new genre, ...).
+// Infinite-scrolling poster grid.
 export default function PagedGrid({ fetchPage, resetKey }) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(false);

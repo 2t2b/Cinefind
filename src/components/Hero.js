@@ -33,7 +33,7 @@ function Stars({ rating }) {
   );
 }
 
-// Full-width featured movie: backdrop, rating, genres, overview and two actions.
+// backdrop, rating, genres, overview and two actions.
 export default function Hero({ movie, saved, onOpen, onToggle }) {
   const { wide, pad } = useLayout();
   const backdrop = imageUrl(movie.backdrop_path, "w780");
@@ -60,7 +60,7 @@ export default function Hero({ movie, saved, onOpen, onToggle }) {
           { backgroundColor: "#18232D", opacity: 0.45 },
         ]}
       />
-      {/* Stacked strips fake a bottom-to-top fade without a gradient dependency. */}
+
       <View style={styles.fade} pointerEvents="none">
         {Array.from({ length: FADE_STEPS }, (_, i) => (
           <View

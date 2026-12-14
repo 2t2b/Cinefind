@@ -32,17 +32,13 @@ export default function HomeScreen({ navigation }) {
         )}
 
         {/* 2. Rows of posters */}
-        {trending.data && (
-          <MovieRow
-            title="Trending this week"
-            fetcher={() => Promise.resolve(trending.data)}
-            deps={[trending.data]}
-            onSeeAll={() => navigation.navigate('Trending')}
-          />
-        )}
-        <MovieRow title="Popular" fetcher={() => api.popular(1)} onSeeAll={() => navigation.navigate('Popular')} />
-        <MovieRow title="Top rated" fetcher={() => api.topRated(1)} onSeeAll={() => navigation.navigate('TopRated')} />
-        <MovieRow title="Recommended for you" fetcher={() => api.recommended()} />
+        <MovieRow title="Trending this week" path="/trending/movie/week" onSeeAll={() => navigation.navigate('Trending')} />
+        <MovieRow title="Popular" path="/movie/popular" onSeeAll={() => navigation.navigate('Popular')} />
+        <MovieRow title="Top rated" path="/movie/top_rated" onSeeAll={() => navigation.navigate('TopRated')} />
+        <MovieRow
+          title="Recommended for you"
+          path="/discover/movie?sort_by=popularity.desc&vote_average.gte=7&vote_count.gte=500"
+        />
       </ScrollView>
     </Screen>
   );

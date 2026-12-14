@@ -151,11 +151,7 @@ export default function DetailsScreen({ route, navigation }) {
         </Text>
 
         <View style={{ marginTop: 32 }}>
-          <MovieRow
-            title="More like this"
-            fetcher={() => api.recommendations(id)}
-            deps={[id]}
-          />
+          <MovieRow title="More like this" path={`/movie/${id}/recommendations`} />
         </View>
       </ScrollView>
         <Pressable

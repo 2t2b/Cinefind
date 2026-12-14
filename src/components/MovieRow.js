@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
@@ -9,7 +9,7 @@ import {
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import MovieCard from "./MovieCard";
-import { useAsync } from "../hooks";
+import { BASE, headers } from "../api/tmdb";
 import { useLayout } from "../layout";
 
 export function SectionHeader({ title, onSeeAll }) {
@@ -48,15 +48,35 @@ function Arrow({ side, top, onPress }) {
   );
 }
 
-// Horizontal poster strip (a FlatList). Used inside SectionList rows and in MovieRow.
-export function Rail({ fetcher, deps = [] }) {
-  const { data, loading, error } = useAsync(fetcher, deps);
+// Horizontal poster strip (a FlatList) that loads its movies from the TMDB `path`.
+export function Rail({ path }) {
+  const [movies, setMovies] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
   const { pad, rowCard, wide } = useLayout();
 
   const list = useRef(null);
   const [x, setX] = useState(0); // how far the row is scrolled
   const [visible, setVisible] = useState(0); // width of the visible part
   const [total, setTotal] = useState(0); // width of all posters together
+
+  // Load the movies for this row from TMDB
+  useEffect(() => {
+    let alive = true;
+    setLoading(true);
+    setError(false);
+    fetch(`${BASE}${path}`, { headers })
+      .then((res) => res.json())
+      .then((data) => {
+        if (!data.results) throw new Error(data.status_message);
+        if (alive) setMovies(data.results);
+      })
+      .catch(() => alive && setError(true))
+      .finally(() => alive && setLoading(false));
+    return () => {
+      alive = false;
+    };
+  }, [path]);
 
   const scrollBy = (amount) =>
     list.current?.scrollToOffset({
@@ -80,7 +100,7 @@ export function Rail({ fetcher, deps = [] }) {
         ref={list}
         horizontal
         showsHorizontalScrollIndicator={false}
-        data={data?.results || []}
+        data={movies}
         keyExtractor={(m) => String(m.id)}
         contentContainerStyle={{ paddingHorizontal: pad }}
         ItemSeparatorComponent={() => (
@@ -92,7 +112,7 @@ export function Rail({ fetcher, deps = [] }) {
         onLayout={(e) => setVisible(e.nativeEvent.layout.width)}
         onContentSizeChange={(w) => setTotal(w)}
       />
-      {/* Arrows only on wide screens; on phones you just swipe */}
+      {/* Arrows only on wide screens, phones just swipe */}
       {wide && x > 10 && (
         <Arrow
           side="left"
@@ -111,12 +131,12 @@ export function Rail({ fetcher, deps = [] }) {
   );
 }
 
-// Heading + rail, for screens that are not a SectionList (e.g. "More like this").
-export default function MovieRow({ title, fetcher, deps = [], onSeeAll }) {
+// Heading and row of posters. path is the TMDB address like "/movie/popular".
+export default function MovieRow({ title, path, onSeeAll }) {
   return (
     <View style={styles.section}>
       <SectionHeader title={title} onSeeAll={onSeeAll} />
-      <Rail fetcher={fetcher} deps={deps} />
+      <Rail path={path} />
     </View>
   );
 }
